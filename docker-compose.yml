@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  essentia:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    platform: linux/amd64
+    privileged: true
+    container_name: essentia-workspace
+    ports:
+      - "8086:8086"
+    volumes:
+      - ./audio:/audio
+      - ./models:/models
+      - ./scripts:/scripts
+      - ./output:/output
+    working_dir: /workspace
+    stdin_open: true
+    tty: true
+    command: /bin/bash
